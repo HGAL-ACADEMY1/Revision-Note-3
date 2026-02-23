@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HGAL Academy: Complete Pregnancy Journey</title>
+    <!-- Importing Merriweather Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & BASIC SETUP --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #121212; /* Deep Charcoal */
+            background-image: radial-gradient(circle at 50% 0%, #1e1e24 0%, #0d0d0d 100%);
+            color: #e0e0e0; /* High contrast off-white */
+            font-family: 'Merriweather', serif;
+            font-size: 22px; /* Readable, scalable base size */
+            line-height: 1.8;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- SCROLL PROGRESS BAR --- */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #00f2fe);
+            width: 0%;
+            transition: width 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.7);
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px 100px 20px;
+        }
+
+        /* --- LOGO STYLING --- */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .logo {
+            width: 100%; 
+            max-width: 350px; 
+            height: auto;
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.1));
+        }
+
+        /* --- TEXT BLOCK STYLING & ANIMATION --- */
+        .message-block {
+            margin-bottom: 35px; /* Generous spacing like WhatsApp messages */
+            opacity: 0; /* Hidden initially */
+            transform: translateY(30px); /* Pushed down */
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .message-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- TOPIC HEADERS --- */
+        .topic-header {
+            font-size: 28px;
+            color: #ffffff;
+            border-bottom: 2px solid #4facfe;
+            padding-bottom: 10px;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .super-header {
+            font-size: 32px;
+            color: #ffb74d;
+            text-align: center;
+            border-bottom: 4px dashed #ffb74d;
+            padding-bottom: 15px;
+            margin-top: 80px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .toc-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #4facfe;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- TYPOGRAPHY ACCENTS --- */
+        strong {
+            color: #81d4fa; /* Soft Blue for emphasis */
+            font-weight: 900;
+        }
+
+        .highlight {
+            color: #ffd54f; /* Soft Gold for measurements and key terms */
+            font-weight: 700;
+        }
+
+        .accent {
+            color: #a5d6a7; /* Soft Green for structures and processes */
+            font-weight: 700;
+        }
+
+        .warning {
+            color: #ef9a9a; /* Soft Red for warnings/dangers */
+            font-weight: 700;
+        }
+
+        /* List styling within text */
+        .lecture-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 2rem;
+            margin-top: 1rem;
+        }
+        
+        .lecture-list li {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            border-left: 3px solid #00f2fe;
+            margin-left: 10px;
+        }
+
+        /* --- VIP SECTION & BUTTON --- */
+        .vip-container {
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px dashed #4facfe;
+            text-align: center;
+        }
+
+        .vip-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff512f, #dd2476);
+            color: white;
+            text-decoration: none;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-family: 'Merriweather', sans-serif;
+            font-weight: bold;
+            font-size: 22px;
+            box-shadow: 0 10px 20px rgba(221, 36, 118, 0.4);
+            transition: transform 0.3s ease;
+            animation: pulse 2s infinite;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .vip-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- KEYFRAMES --- */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(221, 36, 118, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(221, 36, 118, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(221, 36, 118, 0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 600px) {
+            body { font-size: 20px; }
+            .container { padding: 20px 15px 80px 15px; }
+            .logo { max-width: 280px; }
+            .topic-header { font-size: 24px; }
+            .super-header { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div class="container">
+        <!-- Logo Header -->
+        <div class="logo-container">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="logo">
+        </div>
+
+        <!-- LECTURE CONTENT START -->
+
+        <div class="message-block">
+            👋 Hello there! Welcome to class. Today, we are going to go on a massive, fascinating journey. We are going to look at how life begins, how the mother's body adapts, and the incredible process of bringing a baby into the world.
+        </div>
+
+        <!-- Table of Contents Section -->
+        <div class="message-block toc-box">
+            <h3 style="color: #4facfe; margin-bottom: 15px; font-size: 26px;">📚 What We Will Cover Today:</h3>
+            <p>Here is the roadmap for our journey. We have combined 6 major topics into one seamless lecture for you:</p>
+            <ul class="lecture-list" style="margin-bottom: 0;">
+                <li><strong>Topic 1:</strong> Fetal Development & Fertilization 🌱</li>
+                <li><strong>Topic 2:</strong> Fetal Circulation & Well-Being Assessment 💓</li>
+                <li><strong>Topic 3:</strong> Maternal Physiological Changes in Pregnancy 🤰</li>
+                <li><strong>Topic 4:</strong> Psychosocial Changes & Minor Disorders 🧠</li>
+                <li><strong>Topic 5:</strong> Maternal Nutrition 🥗</li>
+                <li><strong>Topic 6:</strong> The Process & Mechanism of Labour 🏥</li>
+            </ul>
+        </div>
+
+        <div class="message-block super-header">
+            PART 1: THE BABY'S JOURNEY 👶
+        </div>
+
+        <div class="message-block">
+            It is truly amazing, but in just <span class="highlight">38 weeks</span>, a single fertilized egg—basically just one tiny cell—transforms into a fully developed baby ready to be born.
+        </div>
+
+        <div class="message-block">
+            To make this easy to understand, scientists divide this growth into <span class="accent">three main periods</span>. Think of them like chapters in a book:
+            <ul class="lecture-list">
+                <li>1️⃣ <span class="highlight">Pre-embryonic stage:</span> This is the first 2 weeks, starting right from the moment of fertilization.</li>
+                <li>2️⃣ <span class="highlight">Embryonic stage:</span> This runs from weeks 3 through 8.</li>
+                <li>3️⃣ <span class="highlight">Fetal stage:</span> This is the long stretch from week 8 all the way until birth.</li>
+            </ul>
+        </div>
+
+        <div class="message-block topic-header">
+            1. FERTILIZATION: WHERE IT ALL BEGINS 🚀
+        </div>
+
+        <div class="message-block">
+            Okay, let's now dive into where it all begins: <span class="accent">Fertilization</span>. 
+        </div>
+
+        <div class="message-block">
+            Fertilization is simply the union of the egg (the ovum) and the sperm (spermatozoon). You might hear people call this "conception" or "impregnation," but it all means the exact same thing.
+        </div>
+
+        <div class="message-block">
+            📍 <strong>Where does it happen?</strong><br>
+            It usually happens in the outer third of the fallopian tube, a special spot called the <span class="highlight">ampullar portion</span> (or simply, the ampulla).
+        </div>
+
+        <div class="message-block">
+            Now, timing is everything here! ⏱️ A sperm cell only lives for about <span class="highlight">48 to 72 hours</span> inside the woman's body. Because of this, there is a very specific "critical time span" where fertilization can actually happen—about 72 hours total (48 hours before ovulation plus 24 hours after).
+        </div>
+
+        <div class="message-block">
+            Let's talk about the egg (the ovum) for a second. 🥚
+        </div>
+
+        <div class="message-block">
+            After ovulation, the egg is released from the ovary. But it doesn't travel alone! It is surrounded by a ring of fluid called the <span class="accent">zona pellucida</span> and a circle of protective cells called the <span class="accent">corona radiata</span>.
+        </div>
+
+        <div class="message-block">
+            Think of these layers like a bodyguard or a bouncy cushion. They protect the egg and increase its size, making it easier for the fallopian tube to catch it.
+        </div>
+
+        <div class="message-block">
+            The fallopian tube has these tiny hair-like structures called <span class="highlight">fimbriae</span> that create gentle water currents to pull the egg in. Then, the tube uses movement (peristalsis) to push the egg along. 🌊
+        </div>
+
+        <div class="message-block">
+            ⚠️ <span class="warning">Important Note:</span> Usually, only one egg reaches maturity each month. Once released, it has a strict deadline. It can only be fertilized for about <span class="warning">24 hours (48 hours max)</span>. If nothing happens by then, it shrivels up and disappears.
+        </div>
+
+        <div class="message-block topic-header">
+            2. THE SPERM'S JOURNEY 🏃‍♂️💨
+        </div>
+
+        <div class="message-block">
+            Now that we understand the egg, let’s look at the other side of the equation: <strong>The Sperm.</strong>
+        </div>
+
+        <div class="message-block">
+            When ejaculation happens, about 2.5 mL of fluid is released. This might not sound like much, but it contains a massive army—between <span class="highlight">50 to 200 million sperm per milliliter</span>! That averages out to an incredible <strong>400 million sperm</strong> in just one go.
+        </div>
+
+        <div class="message-block">
+            During ovulation, the mucus in the woman's cervix gets thinner and less sticky. This creates a clear "superhighway" for the sperm, making it much easier for them to swim through.
+        </div>
+
+        <div class="message-block">
+            And wow, are they fast! 🏁 Sperm can reach the cervix within <span class="highlight">80 seconds</span> and get all the way to the outer end of the fallopian tube within <strong>5 minutes</strong>.
+            <br><br>
+            💡 <em>(This speed is exactly why douching is not an effective way to prevent pregnancy—the sperm are already way ahead of you!)</em>
+        </div>
+
+        <div class="message-block">
+            How do they move? They have long tails called <span class="accent">flagella</span> that whip back and forth just like a motor boat. 🚤
+        </div>
+
+        <div class="message-block">
+            As the sperm swim toward the egg, a change happens in the cap of their heads called <strong>Capacitation</strong>. This reveals special receptor sites. It’s like taking the cover off a key so it can finally fit into a lock. 🔑
+        </div>
+
+        <div class="message-block">
+            When they reach the egg, they cluster around it. They release a special enzyme called <span class="highlight">hyaluronidase</span> to dissolve the egg’s protective layer (the corona cells).
+        </div>
+
+        <div class="message-block">
+            Under normal circumstances, <span class="warning">only ONE sperm</span> is allowed to enter. Once that one winner penetrates the layer (zona pellucida), the door slams shut! The membrane instantly changes so no other sperm can get in. 🚪🚫
+            <br><br>
+            <em>(If multiple sperm *did* enter, it would lead to abnormal growth called a hydatidiform mole, which is not a viable pregnancy).</em>
+        </div>
+
+        <div class="message-block">
+            At the beautiful moment of fusion, the chromosomes combine. This brand new structure is called a <span class="accent">Zygote</span>. Since the sperm has 23 chromosomes and the egg has 23, the zygote has the full, perfect set of <strong>46 chromosomes</strong>. 🧬
+        </div>
+
+        <div class="message-block">
+            ❓ <strong>Boy or Girl?</strong><br>
+            It depends entirely on the sperm!
+            <br>👉 If an <strong>X</strong>-carrying sperm enters, the baby is female (XX).
+            <br>👉 If a <strong>Y</strong>-carrying sperm enters, the baby is male (XY).
+        </div>
+
+        <div class="message-block topic-header">
+            3. TRAVEL & IMPLANTATION 🏠
+        </div>
+
+        <div class="message-block">
+            Next, we’ll look at the journey to the uterus and <span class="accent">Implantation</span>.
+        </div>
+
+        <div class="message-block">
+            The zygote (fertilized egg) takes about <span class="highlight">3 or 4 days</span> to travel down the tube to the uterus. While it travels, it starts dividing rapidly (a process called mitosis).
+        </div>
+
+        <div class="message-block">
+            By the time it reaches the uterus, it looks like a bumpy raspberry with 16 to 50 cells. At this stage, we call it a <span class="accent">Morula</span> (which comes from the Latin word for mulberry). 🫐
+        </div>
+
+        <div class="message-block">
+            The morula floats safely in the uterus for another 3 or 4 days. It creates a fluid-filled space inside and separates into two distinct parts:
+            <ul class="lecture-list">
+                <li>1. An outer ring called <strong>trophoblast cells</strong> (these will become the placenta).</li>
+                <li>2. An inner clump called <strong>embryoblast cells</strong> (these will become the baby).</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            When it has this specific structure, we now call it a <span class="highlight">Blastocyst</span>.
+        </div>
+
+        <div class="message-block">
+            Now comes the crucial moment: <strong>Implantation</strong>. 📍
+        </div>
+
+        <div class="message-block">
+            About <span class="highlight">8 to 10 days</span> after fertilization, the blastocyst finds a soft spot on the uterine lining. It brushes against it (apposition), sticks to it (adhesion), and then burrows deep into it (invasion).
+        </div>
+
+        <div class="message-block">
+            How does it burrow? The trophoblast cells produce enzymes that dissolve the tissue, allowing the embryo to dig in deep and tap into the mother’s blood supply for food (glycogen). 🍽️
+        </div>
+
+        <div class="message-block">
+            Normally, this happens high up in the back of the uterus. If it implants too low, it can block the exit (the cervix), a condition called <em>placenta previa</em>, which can cause bleeding complications at birth.
+        </div>
+
+        <div class="message-block">
+            ⚠️ <span class="warning">Did you know?</span> About 50% of zygotes never succeed at implantation. The pregnancy simply ends before the woman even knows she was pregnant.
+        </div>
+
+        <div class="message-block">
+            Sometimes, this burrowing causes a tiny bit of bleeding ("spotting"). A woman might mistake this for a light period. If she does, her due date calculation might be off by 4 whole weeks!
+        </div>
+
+        <div class="message-block topic-header">
+            4. THE BABY'S SUPPORT SYSTEM 🛡️
+        </div>
+
+        <div class="message-block">
+            Now that we understand implantation, let’s talk about the <span class="accent">Decidua</span>. 
+        </div>
+
+        <div class="message-block">
+            After fertilization, a special hormone called <strong>HCG</strong> (secreted by the trophoblast cells) tells the mom's body, "Hey, we're pregnant! Don't start a period!"
+        </div>
+
+        <div class="message-block">
+            So, the uterine lining gets thicker and richer instead of shedding. We now change its name from endometrium to <span class="highlight">Decidua</span> (which is Latin for "falling off," because it will be discarded after the baby is born).
+        </div>
+
+        <div class="message-block">
+            The Decidua has three parts:
+            <ul class="lecture-list">
+                <li>1. <strong>Decidua basalis:</strong> Laying directly under the embryo (the base).</li>
+                <li>2. <strong>Decidua capsularis:</strong> The part stretching over the embryo like a cozy blanket. 🛌</li>
+                <li>3. <strong>Decidua vera:</strong> The rest of the lining on the other walls of the uterus.</li>
+            </ul>
+            As the baby grows, it pushes the "blanket" (capsularis) until it touches the opposite wall and fuses with it.
+        </div>
+
+        <div class="message-block">
+            Let’s move on to the <span class="accent">Chorionic Villi</span>. 🖐️
+        </div>
+
+        <div class="message-block">
+            Almost immediately after implantation (around day 11 or 12), the trophoblast cells send out miniature probing fingers called <strong>chorionic villi</strong>.
+        </div>
+
+        <div class="message-block">
+            These tiny fingers reach into the uterus to grab nutrients. By the time the baby is born, there will be nearly 200 of them!
+        </div>
+
+        <div class="message-block">
+            These villi have a double layer of cells:
+            <ul class="lecture-list">
+                <li>1. <strong>Outer layer (Syncytiotrophoblast):</strong> This layer is the hormone factory. It makes HCG, estrogen, progesterone, and HPL.</li>
+                <li>2. <strong>Inner layer (Cytotrophoblast or Langhans' layer):</strong> This layer protects the fetus from certain infections (like syphilis) early on.</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            ⚠️ <span class="warning">A Crucial Warning:</span> This protective inner layer disappears between the 20th and 24th week. This is exactly why syphilis is much more dangerous to the baby later in pregnancy—the protective shield is completely gone! (Sadly, this layer doesn't stop viruses at any stage).
+        </div>
+
+        <div class="message-block topic-header">
+            5. THE PLACENTA & CIRCULATION 🥞
+        </div>
+
+        <div class="message-block">
+            Next, we’ll look at <span class="accent">The Placenta</span>.
+        </div>
+
+        <div class="message-block">
+            The placenta gets its name from the Latin word for "pancake" 🥞 because that’s exactly what it looks like! It grows from those trophoblast tissues we talked about earlier.
+        </div>
+
+        <div class="message-block">
+            It acts as the baby's lungs, kidneys, and stomach, and it produces vital hormones. It starts tiny but grows alongside the baby. By the time of birth, it is about 15 to 20 cm wide and 2 to 3 cm deep, covering about half of the inside of the uterus. At birth, it weighs about <strong>400 to 600g (1 lb)</strong>, which is about one-sixth the weight of the baby.
+        </div>
+        
+        <div class="message-block">
+            Now that we know what the placenta looks like, let's talk about <span class="accent">Placenta Circulation</span>. 🔄
+        </div>
+
+        <div class="message-block">
+            As early as the 12th day, mom's blood starts pooling around the chorionic villi (those little fingers). By the 3rd week, oxygen and nutrients (like glucose, minerals, and vitamins) start traveling from the mother's blood into the baby's blood.
+        </div>
+
+        <div class="message-block">
+            ⚠️ <span class="warning">Crucial Rule:</span> There is <span class="warning">NO direct exchange of blood</span> between mom and baby! Their blood does not mix.
+        </div>
+
+        <div class="message-block">
+            Instead, the exchange happens via <strong>osmosis</strong> through the thin walls of the villi. Think of it like a very selective tea bag—flavors (nutrients) get out, but the tea leaves (blood cells) stay inside.
+            <br><br>
+            However, because this layer is only one cell thick, sometimes tiny breaks allow occasional cells to cross.
+        </div>
+
+        <div class="message-block">
+            ⛔ <span class="warning">A Serious Warning:</span> Because this "filter" allows so many substances to pass through via osmosis, almost all drugs can cross to the baby. This is why a pregnant woman must take NO drugs (including alcohol 🍷 and nicotine 🚬) unless specifically prescribed.
+        </div>
+
+        <div class="message-block">
+            As pregnancy continues, the placenta gets more complex. The spaces between the villi grow larger and get separated by walls called septa.
+        </div>
+
+        <div class="message-block">
+            In a mature placenta, there are as many as 30 of these separate compartments, called <span class="highlight">Cotyledons</span>. These compartments make the mom's side of the placenta look rough and uneven.
+        </div>
+
+        <div class="message-block">
+            To feed this massive system, the mother's blood flow increases significantly!
+            <br>👉 At 10 weeks: 50ml/min.
+            <br>👉 At term: <strong>500 to 600ml/min!</strong>
+        </div>
+
+        <div class="message-block">
+            To handle this, the mother's heart rate and total blood volume actually increase. Her body is working hard! 💪 The blood shoots into these spaces like a fountain ⛲, swirls around the villi to drop off nutrients, and then settles to the floor of the cotyledon to be drained away by veins.
+        </div>
+
+        <div class="message-block">
+            Have you heard of <span class="accent">Braxton Hicks contractions</span>? These are barely noticeable, practice contractions starting around week 12. They actually help squeeze the blood through the placenta!
+        </div>
+
+        <div class="message-block">
+            🛌 <strong>Posture Tip:</strong> The circulation is BEST when the mother lies on her <strong>left side</strong>. This lifts the heavy uterus off the main vein in her back (vena cava). If she lies on her back, the uterus can squash the vein, cutting off blood flow (a condition called supine hypotension).
+        </div>
+
+        <div class="message-block topic-header">
+            6. HORMONES, CORD, AND FLUID 🧪🔌🌊
+        </div>
+
+        <div class="message-block">
+            At this point, it’s important to consider the <span class="accent">Endocrine Function</span> of the placenta. 
+        </div>
+
+        <div class="message-block">
+            The placenta isn't just a lung or kidney; it's also a powerful hormone factory! The outer layer (syncytial layer) produces several key hormones:
+            <ul class="lecture-list">
+                <li>1️⃣ <span class="highlight">Human Chorionic Gonadotropin (HCG):</span> This is the first one produced. It's the hormone that makes a pregnancy test turn positive! ➕ It keeps the corpus luteum working so the pregnancy isn't lost. Interestingly, if the baby is a boy, HCG helps his testes start producing testosterone.</li>
+                <li>2️⃣ <span class="highlight">Progesterone (The "Hormone of Mothers"):</span> This hormone maintains the uterine lining (the baby's home) and keeps the uterus calm so it doesn't contract and start labor too early.</li>
+                <li>3️⃣ <span class="highlight">Estrogen (The "Hormone of Women"):</span> This helps the uterus grow big enough to hold the baby and prepares the breasts for milk production. 🍼</li>
+                <li>4️⃣ <span class="highlight">Human Placental Lactogen (HPL):</span> This helps the baby grow and regulates mom's sugar, protein, and fat levels so the baby always has food.</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            Next up is the lifeline itself: <span class="accent">The Umbilical Cord</span>. 🔌
+        </div>
+
+        <div class="message-block">
+            The cord connects the embryo to the placenta. It is about 53cm long and 2cm thick.
+        </div>
+
+        <div class="message-block">
+            Here is a very important anatomical fact to remember:
+            <br>🔴 <strong>One Vein:</strong> Carries fresh oxygen and nutrients TO the baby.
+            <br>🔵 <strong>Two Arteries:</strong> Carry waste FROM the baby back to the placenta.
+            <br><em>(Note: This is the exact opposite of how veins and arteries work in the rest of the body!)</em>
+        </div>
+
+        <div class="message-block">
+            The cord is filled with a sticky, jelly-like substance called <span class="highlight">Wharton's Jelly</span>. This jelly acts like a strong airbag—it prevents the cord from kinking or getting squashed, ensuring the blood flow never stops.
+        </div>
+
+        <div class="message-block">
+            Sometimes the cord wraps around the baby's neck (called a nuchal cord), which happens in about 20% of births. But thanks to the rapid blood flow and the tough Wharton's jelly, this rarely causes a problem!
+        </div>
+
+        <div class="message-block">
+            Now, let's look at <span class="accent">The Membranes and Amniotic Fluid</span>. 🌊
+        </div>
+
+        <div class="message-block">
+            There are two membranes (layers) surrounding the baby:
+            <br>1. <strong>Chorion:</strong> The outer membrane.
+            <br>2. <strong>Amnion:</strong> The inner membrane (smooth and shiny).
+        </div>
+
+        <div class="message-block">
+            These membranes hold the <span class="highlight">Amniotic Fluid</span>. This fluid is never stagnant! The baby actually swallows it, and then pees it out (yes, really!). 🔄 It’s constantly being recycled. At full term, there is about <strong>800 to 1,200 mL</strong> of fluid.
+        </div>
+
+        <div class="message-block">
+            ⚠️ <strong>Troubleshooting Fluid Levels:</strong>
+            <br>If there is too much fluid (over 2,000 mL), it's called <em>Hydramnios</em> (this often happens if the baby can't swallow properly or mom has diabetes).
+            <br>If there is too little fluid (under 300 mL), it's called <em>Oligohydramnios</em> (often due to baby's kidney issues).
+        </div>
+
+        <div class="message-block">
+            Why is this fluid so important?
+            <br>✅ It acts as a shock absorber against blows.
+            <br>✅ It keeps the temperature perfectly stable.
+            <br>✅ It allows the baby to move around and build strong muscles. 💪
+        </div>
+
+        <div class="message-block topic-header">
+            7. ORGAN DEVELOPMENT & GERM LAYERS 🧩
+        </div>
+
+        <div class="message-block">
+            Let’s now dive into the <span class="accent">Origin and Development of Organ Systems</span>.
+        </div>
+
+        <div class="message-block">
+            Babies grow in a <strong>Cephalocaudal</strong> direction. That’s a fancy scientific way of saying "Head-to-Tail." The head develops first, then the middle, then the legs. (This is exactly why babies can lift their heads long before they can walk!).
+        </div>
+
+        <div class="message-block">
+            All body organs magically come from three primary layers of cells, called <span class="highlight">Germ Layers</span>:
+            <ul class="lecture-list">
+                <li><strong>Ectoderm (Outer Layer):</strong> Forms the Brain, Nervous System, Skin, Hair, Nails. 🧠💅</li>
+                <li><strong>Mesoderm (Middle Layer):</strong> Forms Bones, Muscles, Heart, Blood Vessels, Kidneys, Reproductive System. ❤️🦴</li>
+                <li><strong>Endoderm (Inner Layer):</strong> Forms the mucous membranes, glands, and the lining of the Stomach, Lungs, and Bladder. 🫁🥗</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            Knowing this helps doctors understand birth defects. For example, if a baby has a heart defect (which comes from the Mesoderm), doctors will often check the kidneys too, because they come from the exact same layer!
+        </div>
+
+        <div class="message-block">
+            By <strong>8 weeks</strong>, all organ systems are complete in a rudimentary form. This early period is when the baby is most vulnerable to damage from drugs or viruses (teratogens).
+        </div>
+
+        <div class="message-block topic-header">
+            8. FETAL CIRCULATION: BREATHING UNDERWATER 🤿
+        </div>
+
+        <div class="message-block">
+            Now that we understand how the baby forms and what supports it, let’s talk about how the baby actually survives inside without breathing air! Let's dive into <strong>Fetal Circulation</strong>.
+        </div>
+
+        <div class="message-block">
+            Imagine you are a deep-sea diver. You have a tank on your back for air, right? 🤿 Well, a baby inside the womb (in utero) is a lot like that diver.
+        </div>
+
+        <div class="message-block">
+            As early as the <strong>3rd week</strong> of life inside the womb, the baby’s blood starts exchanging nutrients with the mom. But here is the big difference: The baby does <strong>NOT</strong> use their lungs to breathe oxygen like we do! 🙅‍♂️🌬️
+        </div>
+
+        <div class="message-block">
+            Instead, the baby gets all their oxygen and gets rid of carbon dioxide entirely through the <strong>Placenta</strong>.
+        </div>
+
+        <div class="message-block">
+            Does blood go to the baby's lungs at all? Yes, but only a tiny bit just to keep the lung cells alive. The lungs aren't doing the actual "breathing" job yet.
+        </div>
+
+        <div class="message-block">
+            Because of this, the baby has special structures—think of them as <strong>"traffic shortcuts"</strong>—that purposefully send blood to the most important organs first: the Brain 🧠, Liver, Heart ❤️, and Kidneys.
+        </div>
+
+        <div class="message-block">
+            Let's follow the blood flow! 🩸
+        </div>
+
+        <div class="message-block">
+            Blood comes from the placenta, super rich in oxygen. It travels to the baby through the <strong>Umbilical Vein</strong>.
+            <br><br>
+            <span class="highlight">Wait, a vein carrying oxygen?</span> Yes! Usually, veins carry dirty blood, but in the fetus, the Umbilical Vein carries the good, oxygenated stuff <em>towards</em> the heart.
+        </div>
+
+        <div class="message-block">
+            This blood hits the very first shortcut called the <span class="accent">Ductus Venosus</span>.
+        </div>
+
+        <div class="message-block">
+            The Ductus Venosus takes most of that rich blood, bypasses the liver (it gives the liver just a little bit), and dumps it straight into the <strong>Inferior Vena Cava</strong>. From there, it goes straight into the Right side of the heart (Right Atrium). 🫀
+        </div>
+
+        <div class="message-block">
+            Now, normally blood would go to the lungs next. But remember, the lungs are closed for business! So, the blood takes the second shortcut: the <span class="accent">Foramen Ovale</span>.
+        </div>
+
+        <div class="message-block">
+            This is a little trapdoor between the Right Atrium and the Left Atrium. The blood slips through there, goes to the Left Ventricle, and is pumped out to the rest of the body via the Aorta! 🚀
+        </div>
+
+        <div class="message-block">
+            But what about the blood coming back down from the baby’s head and arms? That enters the heart and tries to go to the lungs.
+        </div>
+
+        <div class="message-block">
+            It needs to be redirected away from the lungs too! So, it uses the third shortcut: the <span class="accent">Ductus Arteriosus</span>.
+        </div>
+
+        <div class="message-block">
+            This shortcut connects the Pulmonary Artery directly to the Aorta. So the blood completely skips the lungs and goes down to the lower body.
+        </div>
+
+        <div class="message-block">
+            Finally, the blood—now low on oxygen—needs to go back to mom to get recharged. It travels through the <strong>Umbilical Arteries</strong> back to the placenta. 🔄
+        </div>
+
+        <div class="message-block">
+            Fun fact: The baby’s oxygen level is only about <strong>80%</strong> of what ours is! To make up for this, the baby’s heart beats super fast—<strong>120 to 160 beats per minute</strong>! 💓
+        </div>
+
+        <div class="message-block topic-header">
+            9. MEASURING GROWTH & DEVELOPMENT 📏
+        </div>
+
+        <div class="message-block">
+            Okay, let’s now move on to… <strong>How we measure Growth and Development!</strong> 
+        </div>
+
+        <div class="message-block">
+            Nurses have a huge responsibility here. We must get signed consent, explain everything to the mom (and her support person), and make sure she is comfortable physically and mentally. If a procedure has <em>any</em> risk, we need "Additional Consent" so the mom knows exactly what might happen. Safety first! 🛡️
+        </div>
+
+        <div class="message-block">
+            Let’s talk about estimating growth. One famous method is <span class="highlight">McDonald’s Rule</span>. (No, not the burgers! 🍔❌)
+        </div>
+
+        <div class="message-block">
+            This rule uses a soft tape measure on the mom's tummy. Between <strong>20 and 31 weeks</strong>, the height of the uterus in centimeters usually equals the exact number of weeks she is pregnant!
+            <br><br>
+            So, 24 weeks pregnant = 24 cm belly height. Easy, right?
+        </div>
+
+        <div class="message-block">
+            We measure from the pubic bone (symphysis pubis) up to the top of the uterus (fundus).
+        </div>
+
+        <div class="message-block">
+            ⚠️ <span class="warning">Note:</span> This rule stops working well in the 3rd trimester because the baby starts gaining <em>weight</em> and getting chunky rather than just getting taller.
+        </div>
+
+        <div class="message-block">
+            If the measurement is too big? It could be twins! 👯‍♀️ Or it could be too much fluid (Hydramnios).
+            <br>If it's too small? The estimated dates might be wrong, or the baby might not be developing correctly.
+        </div>
+
+        <div class="message-block">
+            We also look for physical milestones of the uterus:
+            <ul class="lecture-list">
+                <li><strong>12 weeks:</strong> Uterus is just peeking over the pubic bone.</li>
+                <li><strong>20 weeks:</strong> It’s right at the belly button (umbilicus).</li>
+                <li><strong>36 weeks:</strong> It’s pushed all the way up at the ribs (xiphoid process).</li>
+            </ul>
+        </div>
+
+        <div class="message-block topic-header">
+            10. CHECKING FETAL WELL-BEING ⚽💓
+        </div>
+
+        <div class="message-block">
+            Now that we understand growth, let’s talk about… <strong>Fetal Well-Being!</strong> Is the baby happy and thriving inside? 🤔
+        </div>
+
+        <div class="message-block">
+            First up: <strong>Movement!</strong> ⚽
+        </div>
+
+        <div class="message-block">
+            Mom usually feels the baby move (called Quickening) around 18-20 weeks. A healthy baby moves a lot! If the placenta isn't working well, the baby moves less to save energy. A healthy baby should move at least <strong>10 times a day</strong>.
+        </div>
+
+        <div class="message-block">
+            We can use the <span class="highlight">Sandovsky Method</span>: Mom lies on her left side after a meal and counts. Ideally, she feels movements 10 to 12 times in an hour.
+            <br><br>
+            If she feels fewer than 5 movements in that hour? She should call her doctor immediately! ☎️
+        </div>
+
+        <div class="message-block">
+            Or we can use the <span class="highlight">Cardiff Method</span> (Count-to-Ten): She times how long it takes to feel exactly 10 kicks. Usually, it happens within 60 minutes.
+        </div>
+
+        <div class="message-block">
+            Remember to tell mom: Babies sleep too! 😴 So sometimes they are just napping. Don't panic immediately, but stay observant.
+        </div>
+
+        <div class="message-block">
+            Next, we’ll look at… <strong>The Heart Rate</strong> 💓
+        </div>
+
+        <div class="message-block">
+            Normal Fetal Heart Rate (FHR) is <strong>120 - 160 bpm</strong>. We can hear this with a Doppler tool as early as 10-11 weeks.
+        </div>
+
+        <div class="message-block">
+            We do something called <strong>Rhythm Strip Testing</strong>. We put a monitor on mom’s belly for 20 minutes. We look for two things:
+            <ul class="lecture-list">
+                <li>1. <strong>Short-term variability:</strong> Tiny second-to-second changes. This shows the baby's nerves are getting oxygen.</li>
+                <li>2. <strong>Long-term variability:</strong> Bigger changes over 20 minutes.</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            When the baby moves, the heart rate should naturally go UP. Just like when you run outside, your heart beats faster! 🏃‍♂️
+        </div>
+
+        <div class="message-block">
+            Let’s now dive into… <strong>The Non-Stress Test (NST)</strong>.
+        </div>
+
+        <div class="message-block">
+            This is safe and easy. Mom pushes a button every time she feels the baby kick.
+        </div>
+
+        <div class="message-block">
+            A <strong>Reactive Result</strong> (This is GOOD! ✅) means: Every time the baby moves, the heart rate goes up by 15 beats for 15 seconds. We want to see this happen 2 times in 20 minutes.
+        </div>
+
+        <div class="message-block">
+            A <strong>Non-Reactive Result</strong> (This needs checking ⚠️) means no heart rate increase when moving, or no movement at all.
+        </div>
+
+        <div class="message-block">
+            If the baby won't move, we might give mom some orange juice 🍊 (the sugar wakes the baby up!) or use <strong>Vibroacoustic Stimulation</strong>. That’s a fancy way of saying we use a buzzer to make a sharp sound (ZZZTT! 🔊) on mom's belly to startle and wake the baby.
+        </div>
+
+        <div class="message-block">
+            At this point, it’s important to consider… <strong>Contraction Stress Testing (CST)</strong>.
+        </div>
+
+        <div class="message-block">
+            This is a tougher test. We want to see how the baby handles the stress of a contraction (like they will experience during real labor).
+        </div>
+
+        <div class="message-block">
+            We used to use IV drugs to start contractions, but that was risky. Now, we use <strong>Nipple Stimulation</strong>. When mom rubs her nipple, her body releases Oxytocin (the natural labor hormone), causing gentle contractions. We need 3 contractions in 10 minutes to accurately judge the test.
+        </div>
+
+        <div class="message-block">
+            <span class="highlight">Pay close attention here:</span>
+            <ul class="lecture-list">
+                <li><strong>Negative = Normal (GOOD)</strong> 😊: The heart rate stays steady during contractions.</li>
+                <li><strong>Positive = Abnormal (BAD)</strong> 😟: The heart rate dips <em>late</em> after the contraction starts (called a Late Deceleration). This means the baby is struggling.</li>
+            </ul>
+            After this test, mom has to stay for 30 minutes to make sure the contractions stop so she doesn't go into labor early!
+        </div>
+
+        <div class="message-block topic-header">
+            11. ULTRASOUND & DIAGNOSTIC TESTS 🦇💉
+        </div>
+
+        <div class="message-block">
+            Alright, class! Now that we've covered stress tests, let's talk about a very popular tool: <strong>Ultrasound</strong>! 
+        </div>
+
+        <div class="message-block">
+            Think of how a bat flies in the dark or a submarine sees underwater using sonar. That’s exactly what ultrasound is! It bounces sound waves off the baby to create a picture on a screen.
+        </div>
+
+        <div class="message-block">
+            We can use this amazing tool to:
+            <ul class="lecture-list">
+                <li>Diagnose pregnancy as early as <strong>6 weeks</strong>.</li>
+                <li>Check the placenta and fluid.</li>
+                <li>Check for physical defects (like heart or kidney issues).</li>
+                <li>See the baby’s position (and maybe tell if it’s a boy or girl! 👶).</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            <span class="highlight">How does it work?</span>
+            <br>A device called a <strong>Transducer</strong> sends sound waves (too high for our ears to hear) into the uterus. The echoes bounce back and create an image on a screen.
+            <br><br>
+            We have two main "modes":
+            <br>1. <strong>B-Mode (Gray-scale):</strong> This is like a black-and-white photo.
+            <br>2. <strong>Real-time Mode:</strong> This is like a movie! 🎥 You can actually see the heart beating or the baby sucking their thumb.
+        </div>
+
+        <div class="message-block">
+            <strong>Preparation is Key!</strong>
+            <br>If mom is getting an abdominal ultrasound, we need her to have a <strong>FULL bladder</strong>. Why? Because a full bladder pushes the uterus up and acts like a clear window for the sound waves.
+            <br><br>
+            So, tell her to drink a full glass of water every 15 minutes starting 1.5 hours before the test, and <em>don't pee!</em> 🚽🚫
+        </div>
+
+        <div class="message-block">
+            During the test, we put a towel under her right hip to prevent <strong>Supine Hypotension</strong> (so the heavy uterus doesn't squash her blood vessels). We use warm gel to help the transducer slide easily.
+        </div>
+
+        <div class="message-block">
+            Now, let's look at... <strong>Biparietal Diameter (BPD)</strong>.
+        </div>
+
+        <div class="message-block">
+            This is just a fancy way of saying "measuring the baby's head from side to side." 📏 If the head is <strong>8.5 cm</strong> wide, the baby usually weighs over 2.5kg and is likely around 40 weeks (ready to be born!).
+        </div>
+
+        <div class="message-block">
+            We can also listen to the blood flow using <strong>Doppler Umbilical Velocimetry</strong>.
+        </div>
+
+        <div class="message-block">
+            Imagine checking the speed of cars on a highway. 🚗💨 This test checks the speed of red blood cells in the vessels. It helps us see if blood is flowing easily or if there is dangerous resistance (which can happen if mom has diabetes or hypertension).
+        </div>
+
+        <div class="message-block">
+            Another cool thing ultrasound does is <strong>Placental Grading</strong>.
+            <br><br>
+            Just like we get gray hair as we age, the placenta gets calcium deposits. We grade it from 0 (young) to 3 (mature). A <strong>Grade 3</strong> placenta means the baby’s lungs are likely mature too!
+        </div>
+
+        <div class="message-block">
+            Next up: <strong>Amniotic Fluid Volume</strong>. 💧
+        </div>
+
+        <div class="message-block">
+            Think of the amniotic fluid as a swimming pool. If the baby is stressed, they pee less (yes, remember the fluid is partly baby pee!), so the pool level drops. We measure "pockets" of fluid.
+            <ul class="lecture-list">
+                <li><strong>Hydramnios:</strong> Too much fluid (Index > 20-24cm). Maybe the baby isn't swallowing?</li>
+                <li><strong>Oligohydramnios:</strong> Too little fluid (Index < 5-6cm). This is dangerous because the cord can get squashed!</li>
+            </ul>
+        </div>
+
+        <div class="message-block topic-header">
+            12. BLOOD & INVASIVE TESTS 🩸
+        </div>
+
+        <div class="message-block">
+            Let's switch gears to blood tests: <strong>Maternal Serum Alpha-Fetoprotein (MSAFP)</strong>.
+        </div>
+
+        <div class="message-block">
+            Alpha-fetoprotein is made by the baby’s liver.
+            <ul class="lecture-list">
+                <li>If levels are <strong>HIGH</strong> in mom's blood: The baby might have an open defect (like Spina Bifida).</li>
+                <li>If levels are <strong>LOW</strong>: It could suggest Down Syndrome.</li>
+            </ul>
+            To be more accurate, we do a <strong>Triple Screen</strong> (checking 3 things: AFP, Estriol, and hCG). This catches about 60-70% of Down Syndrome cases.
+        </div>
+
+        <div class="message-block">
+            Now, let's talk about invasive tests (where we actually go inside). First is <strong>Chorionic Villi Sampling (CVS)</strong>. Done early (10-12 weeks), we take a tiny biopsy of the placenta "tree" (the villi) to check the baby's genetics.
+        </div>
+
+        <div class="message-block">
+            Then we have the big one: <strong>Amniocentesis</strong>. 💉
+        </div>
+
+        <div class="message-block">
+            This involves putting a thin needle through mom's belly into the uterus to take some fluid. We can do this as early as 12-13 weeks.
+        </div>
+
+        <div class="message-block">
+            ⚠️ <span class="warning">Important Prep Difference:</span> Unlike an ultrasound, for an Amniocentesis, we usually ask mom to <strong>EMPTY her bladder</strong> so we don't accidentally poke it with the needle!
+        </div>
+
+        <div class="message-block">
+            What do we look for in the fluid?
+            <ul class="lecture-list">
+                <li>1. <strong>Color:</strong> Should be clear like water. Yellow? Blood issue. Green? Meconium (meaning the baby pooped inside because of distress).</li>
+                <li>2. <strong>L/S Ratio:</strong> This checks lung maturity. We want a ratio of <strong>2:1</strong>. This means the lungs are strong enough to breathe air!</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            There is also <strong>Percutaneous Umbilical Blood Sampling (PUBS)</strong>. This is where we take blood directly from the umbilical cord. It's great for checking for anemia.
+        </div>
+
+        <div class="message-block">
+            Or we can use a tiny camera called a <strong>Fetoscope</strong> to actually LOOK at the baby and even do surgery inside the womb! 😲 (Though this is rare and quite risky).
+        </div>
+
+        <div class="message-block topic-header">
+            13. THE FINAL REPORT CARD 📋
+        </div>
+
+        <div class="message-block">
+            Finally, we put all of this information together in a <strong>Biophysical Profile (BPP)</strong>. 
+        </div>
+
+        <div class="message-block">
+            Think of this as the baby's "Report Card." We score the baby on 5 things (Movement, Tone, Breathing, Fluid, and Heart Rate).
+            <ul class="lecture-list">
+                <li>Score <strong>8 to 10</strong>: Great job, baby is perfectly healthy! 🌟</li>
+                <li>Score <strong>4 to 6</strong>: Uh oh, baby might be in trouble and needs close watching.</li>
+            </ul>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TRANSITION TO PART 2 (MATERNAL CHANGES) -->
+        <!-- ========================================== -->
+
+        <div class="message-block super-header">
+            PART 2: MATERNAL PHYSIOLOGICAL CHANGES 🤰
+        </div>
+
+        <div class="message-block">
+            Okay, let’s now move on to the mother's side of the story! We’ve seen the baby’s incredible journey, but let's take a slightly deeper anatomical look at how the mother's body builds this "house" and adapts to pregnancy.
+        </div>
+
+        <div class="message-block topic-header">
+            14. RECAP & DEEPER DIVE: ANATOMY OF EARLY PREGNANCY 🌱
+        </div>
+
+        <div class="message-block">
+            Let's start by briefly revisiting Fertilization, but this time with a focus on exactly what the mother's body is doing. Remember, fertilization (the joining of sperm and ovum to form a <strong>zygote</strong>) happens at the <strong>ampulla</strong> of the fallopian tube.
+        </div>
+
+        <div class="message-block">
+            As the zygote travels to the uterus, it undergoes cell division:
+            <ul class="lecture-list">
+                <li>1️⃣ It becomes a <strong>Morula</strong> (a solid ball of cells that looks like a mulberry).</li>
+                <li>2️⃣ A fluid cavity called the <strong>blastocele</strong> appears inside it.</li>
+                <li>3️⃣ It transforms into a <strong>Blastocyst</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            This Blastocyst has two main parts: the <strong>Trophoblast</strong> (the single outer layer that becomes the placenta/chorion) and the <strong>Inner Cell Mass</strong> (the clump of cells that becomes the baby).
+        </div>
+
+        <div class="message-block">
+            The trophoblast gets sticky like velcro and adheres to the mother's <strong>endometrium</strong> (uterine lining). This is called <strong>embedment</strong> or implantation, and it is usually complete by the <span class="highlight">11th day after ovulation</span>. 🗓️
+        </div>
+
+        <div class="message-block">
+            <strong>The Endometrium (The Uterine Lining) 🏠</strong>
+            <br><br>
+            When a woman is pregnant, we stop calling the lining the endometrium and start calling it the <strong>Decidua</strong>. Two major hormones are hard at work here:
+            <ul class="lecture-list">
+                <li>🧪 <strong>Oestrogen:</strong> This causes the endometrium to grow an amazing <strong>four times</strong> its non-pregnant thickness!</li>
+                <li>🧪 <strong>Progesterone:</strong> Produced in large quantities by the <strong>Corpus Luteum</strong>. It stimulates the glands and increases blood supply, making the endometrium <strong>soft, vascular, and spongy</strong>—perfect for the ovum to nestle into. 🛏️</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            Remember our three parts of the Decidua?
+            <br>1. <strong>Basal Decidua:</strong> Underneath the blastocyst.
+            <br>2. <strong>Capsular Decidua:</strong> Covering the blastocyst like a blanket.
+            <br>3. <strong>Parietal Decidua:</strong> The remaining lining of the uterus.
+        </div>
+
+        <div class="message-block">
+            <strong>Differentiation of Cells 🧩</strong>
+            <br><br>
+            The outer layer (Trophoblast) grows small projections and differentiates into three builder layers:
+            <ul class="lecture-list">
+                <li>🔸 <strong>Outer Syncytiotrophoblast:</strong> A layer of nucleated protoplasm. Its job is to erode the walls of blood vessels in the decidua to establish blood flow.</li>
+                <li>🔸 <strong>Inner Cytotrophoblast:</strong> A well-defined layer. Crucially, this layer produces <strong>Human Chorionic Gonadotropin (hCG)</strong>.</li>
+                <li>🔸 <strong>Layer Mesoderm:</strong> Loose connective tissue.</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            And the Inner Cell Mass? It forms the <strong>Embryonic Plate</strong> (Ectoderm, Mesoderm, Endoderm). Two important supporting structures also form: the <strong>Amniotic Cavity</strong> (fluid-filled) and the <strong>Yolk Sac</strong> (which nourishes the embryo until the placenta takes over).
+        </div>
+
+        <div class="message-block topic-header">
+            15. PHYSIOLOGICAL CHANGES: THE UTERUS & CERVIX 🏠
+        </div>
+
+        <div class="message-block">
+            Now, let’s dive into the massive physical changes happening to the mother's body, starting with the Uterus (Myometrium).
+        </div>
+
+        <div class="message-block">
+            The uterus grows by <strong>hyperplasia</strong> (increase in the number of cells) and hypertrophy (increase in size). Just look at these numbers! 📈
+            <ul class="lecture-list">
+                <li>⚖️ <strong>Weight:</strong> Increases from a tiny <strong>50-60 grams</strong> (pre-pregnancy) to a massive <strong>1000 grams</strong> at term.</li>
+                <li>📏 <strong>Size:</strong> Increases from <strong>7.5 × 5 × 2.5 cm</strong> to <strong>30 × 22.5 × 20 cm</strong> at term.</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            The walls initially thicken but then become thinner and less firm (from 1cm to 2.5cm by 4 months). The myometrium becomes highly elastic to accommodate the baby and contractile to push the baby out later. 💪
+        </div>
+
+        <div class="message-block">
+            Uterine activity (contractions) actually occurs every 20-30 minutes during pregnancy! This helps blood flow. The upper uterine segment becomes thicker and shorter, pulling on the cervix below to cause <strong>effacement</strong> (stretching and ripening).
+        </div>
+
+        <div class="message-block">
+            <strong>Blood Supply:</strong> Because the heart is pumping more, uterine blood flow jumps from <strong>50ml/min</strong> at 10 weeks to an incredible <strong>450-700ml/min</strong> at term! This rushing blood creates a swooshing sound that doctors can hear, called the <span class="highlight">uterine soufflé</span>. 🌬️
+        </div>
+
+        <div class="message-block">
+            <strong>Timeline of Uterine Growth:</strong>
+            <ul class="lecture-list">
+                <li>🗓️ <strong>12th Week:</strong> The uterus rotates slightly to the right.</li>
+                <li>🗓️ <strong>16th Week:</strong> The isthmus and cervix develop into the lower uterine segment (which is thinner and has less muscle).</li>
+                <li>🗓️ <strong>20th Week:</strong> The fundus (top of the uterus) reaches the level of the <strong>umbilicus</strong> (belly button). It is now cylindrical in shape.</li>
+                <li>🗓️ <strong>30th Week:</strong> The fundus is midway between the umbilicus and the xiphisternum.</li>
+                <li>🗓️ <strong>38th Week:</strong> It reaches the <strong>xiphisternum</strong> (the very bottom of the sternum/ribcage).</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            At this point, it is important to consider the changes in the <strong>Cervix and Vagina</strong>.
+        </div>
+
+        <div class="message-block">
+            The cervix acts as a bodyguard. It remains firmly closed to prevent infection. Under the influence of <strong>oestradiol and progesterone</strong>, it becomes soft, swollen, and bluish because of the increased blood supply. It secretes a thick, viscous mucus that forms the <strong>operculum (cervical plug)</strong> to safely seal the uterus. 🛡️
+        </div>
+
+        <div class="message-block">
+            <strong>The Vagina:</strong><br>
+            Oestrogen causes the vaginal lining to thicken. The cells release a sugar called glycogen. Friendly bacteria called <span class="highlight">Doderlein’s bacilli</span> eat this glycogen and produce <strong>lactic acid</strong>.
+        </div>
+
+        <div class="message-block">
+            ⚠️ <strong>Result:</strong> An acidic white discharge. This is great because it protects against most harmful bacteria! But unfortunately, a yeast called <strong>Candida Albicans</strong> absolutely loves this acidic environment, which often leads to thrush (vaginitis).
+        </div>
+
+        <div class="message-block topic-header">
+            16. CARDIOVASCULAR & BLOOD CHANGES ❤️🩸
+        </div>
+
+        <div class="message-block">
+            Let’s now talk about the engine of the body—the heart!
+        </div>
+
+        <div class="message-block">
+            The heart actually enlarges by <strong>12%</strong>! Because the growing uterus pushes the diaphragm up, the heart is actually displaced upward and to the left in the chest.
+        </div>
+
+        <div class="message-block">
+            💓 <strong>Cardiac Output:</strong> Increases by 35-50% (jumping from 5L/min to 7L/min by the 20th week).
+            <br>💓 <strong>Heart Rate:</strong> Increases by 10-20% (going from 75 up to 90 beats per minute).
+        </div>
+
+        <div class="message-block">
+            <strong>Blood Pressure Changes:</strong><br>
+            Even though cardiac output goes way up, blood pressure usually goes <strong>down</strong> in early pregnancy because the blood vessels relax (decreased peripheral resistance). 👇
+            <br><br>
+            The Systolic pressure drops by 5-10 mmHg. The Diastolic drops by 10-15 mmHg (hitting its lowest point at 24 weeks). It returns to normal levels by term.
+        </div>
+
+        <div class="message-block">
+            ⚠️ <span class="warning">Supine Hypotensive Syndrome:</span><br>
+            If a pregnant woman lies flat on her back (supine) in late pregnancy, the heavy uterus compresses the <strong>inferior vena cava</strong> (the main vein returning blood to the heart). This blocks blood flow and can cause dizziness, nausea, and fainting. 😵‍💫
+        </div>
+
+        <div class="message-block">
+            <strong>Blood Flow Issues:</strong><br>
+            The poor return of blood from the legs leads to <strong>varicose veins</strong>, <strong>haemorrhoids</strong>, and swelling (oedema) in the legs and vulva.
+        </div>
+
+        <div class="message-block">
+            <strong>Blood Composition 🩸</strong><br>
+            Total blood volume increases by <strong>30-50%</strong> (that's about 1500ml of extra blood!).
+        </div>
+
+        <div class="message-block">
+            While red blood cells increase to carry oxygen, the liquid part (plasma) increases even more. Because of this, iron demand jumps to <strong>2 to 4mg daily</strong> to prevent anemia.
+        </div>
+
+        <div class="message-block">
+            Clotting factors (specifically VII, VIII, and X) increase. This is nature's way of preventing severe bleeding at birth, but it does increase the risk of blood clots. White blood cells also rise, peaking at 30 weeks. Interestingly, some immunity factors (IgA, IgG, IgM) actually decrease.
+        </div>
+
+        <div class="message-block topic-header">
+            17. RESPIRATORY & URINARY SYSTEMS 🫁🚽
+        </div>
+
+        <div class="message-block">
+            Next, we’ll look at how breathing and the kidneys change.
+        </div>
+
+        <div class="message-block">
+            <strong>Respiratory System 🫁</strong><br>
+            Because of increased blood flow, the lining inside the nose can get swollen, leading to nasal congestion or nosebleeds (epistaxis). Even the mother's voice might change!
+        </div>
+
+        <div class="message-block">
+            The chest circumference expands by <strong>5-7cm</strong>. However, total lung capacity drops by 5% because the diaphragm is pushed up by the baby.
+        </div>
+
+        <div class="message-block">
+            Tidal volume (the amount of air breathed in per breath) increases by an impressive <strong>30-40%</strong>. The mother essentially hyperventilates slightly to get rid of extra CO2 for the baby.
+        </div>
+
+        <div class="message-block">
+            <strong>Urinary System 🚽</strong><br>
+            The kidneys have to work much harder! Renal blood flow increases by <strong>70-80%</strong>.
+        </div>
+
+        <div class="message-block">
+            🔹 <strong>Filtration:</strong> Glomerular filtration increases. This means waste products like urea and creatinine in the blood actually fall because they are cleared out faster. However, sugar (glucose) might sometimes leak into the urine (glycosuria).
+        </div>
+
+        <div class="message-block">
+            🔹 <strong>Structure:</strong> The ureters (the tubes from the kidney to the bladder) relax and get squashed against the pelvic brim by the heavy uterus. This causes urine to sit stagnant (stasis), which greatly increases the risk of <strong>Urinary Tract Infections (UTIs)</strong>. 🦠
+        </div>
+
+        <div class="message-block">
+            🔹 <strong>Frequency:</strong> In early pregnancy, the uterus presses heavily on the bladder. In late pregnancy, the baby's head drops down and presses on it again. The result? Frequent trips to the bathroom!
+        </div>
+
+        <div class="message-block topic-header">
+            18. GASTROINTESTINAL, METABOLIC & WEIGHT CHANGES 🍽️⚖️
+        </div>
+
+        <div class="message-block">
+            Now that we understand the kidneys, let's look at the tummy and metabolism!
+        </div>
+
+        <div class="message-block">
+            <strong>Gastrointestinal System 🍽️</strong><br>
+            The mouth and gums may become soft, spongy, and bleed easily. Salivation also increases.
+            <ul class="lecture-list">
+                <li>🤢 <strong>Morning Sickness:</strong> Nausea and vomiting occur mostly from 4-14 weeks due to relaxed stomach muscles and slow movement (hypomotility).</li>
+                <li>😋 <strong>Cravings:</strong> Taste changes! Some women crave bizarre, non-food things like coal or clay (a condition called <strong>Pica</strong>).</li>
+                <li>🔥 <strong>Heartburn:</strong> Very common due to reflux (stomach acid splashing back up).</li>
+                <li>🧱 <strong>Constipation:</strong> Caused by the uterus physically blocking the bowel and the hormone progesterone relaxing the gut muscles.</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            At this point, it’s important to look at metabolism and weight.
+        </div>
+
+        <div class="message-block">
+            <strong>Metabolic Changes ⚖️</strong><br>
+            In the first half of pregnancy, the body stores fat. In the second half, insulin resistance naturally increases to ensure the baby gets enough glucose. This is exactly why fasting glucose levels can fluctuate.
+        </div>
+
+        <div class="message-block">
+            <strong>Weight Gain (Primigravida - First Pregnancy):</strong><br>
+            The expected total weight gain is roughly <span class="highlight">12.5kg</span>.
+            <ul class="lecture-list">
+                <li>🔸 First 20 weeks: <strong>4.0 kg</strong></li>
+                <li>🔸 Second 20 weeks: <strong>8.5 kg</strong> (which averages out to about 0.4kg per week).</li>
+            </ul>
+        </div>
+
+        <div class="message-block topic-header">
+            19. SKELETAL, SKIN & ENDOCRINE CHANGES 🦴🥛
+        </div>
+
+        <div class="message-block">
+            <strong>Skeletal Changes 🦴</strong><br>
+            Hormones (specifically Relaxin and Oestrogen) loosen the pelvic ligaments. The symphysis pubis (the joint at the front of the pelvis) actually widens by 4mm. This is amazing because it allows the pelvis to open for birth, but it is also what causes the pregnant "waddling gait" and back pain. 
+            <br><br>
+            🦷 Teeth are also prone to decay due to the baby's high calcium demands.
+        </div>
+
+        <div class="message-block">
+            <strong>Skin Changes 🎭</strong><br>
+            Pigmentation increases all over the body due to the Melanocyte Stimulating Hormone.
+            <ul class="lecture-list">
+                <li>🎭 <strong>Chloasma (The Mask of Pregnancy):</strong> Brownish patches appear on the face.</li>
+                <li>Other dark areas: The areolae, perineum, axillae, and the dark line going down the tummy (called the <strong>Linea Nigra</strong>).</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            <strong>Breasts & Endocrine System 🥛</strong><br>
+            Breasts increase in size and sensitivity. Veins become visible as blue streaks. The nipples become more erectile, and tiny bumps called <strong>Montgomery’s follicles</strong> appear on the areola.
+        </div>
+
+        <div class="message-block">
+            <strong>Hormones at play:</strong>
+            <ul class="lecture-list">
+                <li>🔹 <strong>Human Placental Lactogen:</strong> Stimulates breast growth and affects metabolism.</li>
+                <li>🔹 <strong>Oxytocin:</strong> Released from the posterior pituitary gland (crucial later for labor and releasing milk).</li>
+                <li>🔹 <strong>FSH & LH:</strong> These hormones are totally inhibited (stopped) so the woman doesn't ovulate again while she is already pregnant!</li>
+            </ul>
+        </div>
+
+        <div class="message-block topic-header">
+            20. DIAGNOSIS AND SIGNS OF PREGNANCY 🕵️‍♀️
+        </div>
+
+        <div class="message-block">
+            Finally, let’s wrap up the physical side with how doctors actually confirm a pregnancy. We group these signs into three categories:
+        </div>
+
+        <div class="message-block">
+            <strong>1. Presumptive Signs (Subjective - What the mother feels/notices) ❓</strong>
+            <ul class="lecture-list">
+                <li>Amenorrhea (No period) at 4 weeks.</li>
+                <li>Morning sickness (4-14 weeks).</li>
+                <li>Breast tenderness and changes.</li>
+                <li>Fatigue and frequent urination.</li>
+                <li><strong>Quickening:</strong> The very first flutter of movement felt by the mother (18-20 weeks).</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            <strong>2. Probable Signs (Objective - What the doctor sees) 🔍</strong>
+            <ul class="lecture-list">
+                <li>Enlargement of the uterus.</li>
+                <li>Positive pregnancy test (detecting hCG in blood or urine).</li>
+                <li><strong>Jacquemier’s / Chadwick’s Sign:</strong> Violet-blue colour of the vulva (at 6 weeks).</li>
+                <li><strong>Osiander’s Sign:</strong> Pulsation felt in the lateral fornices (at 8 weeks).</li>
+                <li><strong>Goodell’s Sign:</strong> Softening of the cervix (it feels soft like lips instead of firm like a nose).</li>
+                <li>Braxton Hicks contractions.</li>
+                <li>Ballotement (gently bouncing the fetus inside to feel it floating).</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            <strong>3. Positive Signs (Definite Proof of Fetus) ✅</strong>
+            <ul class="lecture-list">
+                <li>Ultrasound visualization (from 6 weeks onwards).</li>
+                <li>Fetal heart sounds heard by ultrasound or fetoscope.</li>
+                <li>Palpable fetal movements actually felt by the examiner (at 22 weeks).</li>
+                <li>Visible fetal movements on the mother's abdomen.</li>
+                <li>Palpation (feeling) of actual fetal parts.</li>
+            </ul>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TRANSITION TO PART 3 (PSYCHOSOCIAL CHANGES) -->
+        <!-- ========================================== -->
+
+        <div class="message-block super-header">
+            PART 3: PSYCHOSOCIAL CHANGES & MINOR DISORDERS 🧠🤕
+        </div>
+
+        <div class="message-block">
+            Okay, let’s now move on to the mind and the heart! 🎩 We’ve covered the physical changes, but now I want you to put on your "Psychologist Hat." Let's talk about what happens inside the family's emotions during this time.
+        </div>
+
+        <div class="message-block topic-header">
+            21. THE MATURATIONAL CRISIS 🎮
+        </div>
+
+        <div class="message-block">
+            Think of pregnancy like a <strong>"Level Up"</strong> stage in a video game. 🎮 It’s a distinct developmental stage with its own major tasks.
+        </div>
+
+        <div class="message-block">
+            For a couple (the mom and dad), this time can be a moment of huge support ❤️... OR it can be a time of conflict ⚔️. It all depends on how much they are willing to adjust to keep the family balanced.
+        </div>
+
+        <div class="message-block">
+            We actually call pregnancy a <span class="highlight">"Maturational Crisis."</span> Wait, crisis? 😨 Don't worry, that just means it's a major turning point in life. It's a normal part of growing up! But, if this crisis isn't handled well, it can lead to bad behavior or even the family breaking apart. So, getting this right is super important!
+        </div>
+
+        <div class="message-block">
+            Okay, let's break this down person by person. First up...
+        </div>
+
+        <div class="message-block">
+            <strong>The Mother 👩</strong><br>
+            Pregnancy completely changes how a mom sees her own body (her body image) and changes her relationships with everyone around her.
+        </div>
+
+        <div class="message-block">
+            <ul class="lecture-list">
+                <li><strong>1️⃣ First Trimester:</strong> At the very start, she often feels <strong>disbelief</strong> ("Is this really happening?"). She feels <span class="accent">ambivalence</span> (having mixed feelings—like being happy and scared at the exact same time). She focuses mostly on herself because she feels yucky! 🤢 Symptoms like breast tenderness make her quiet, thoughtful (introspective), and she has wild mood swings.</li>
+                <li><strong>2️⃣ Second Trimester:</strong> This is often the best part! 🎉 When <span class="highlight">Quickening</span> happens (she feels the baby move), she realizes, "Oh wow, this is a separate little person!" She starts evaluating life and planning. Her partner might pull away a bit, which can be sad, but generally, this is a calm, peaceful time.</li>
+                <li><strong>3️⃣ Third Trimester:</strong> Now, she feels proud but very anxious about the birth (labour). 🏥 Her body is heavy, she gets tired easily (fatigue) 😴, and she just wants it to be over! Then suddenly, she gets a burst of energy to clean and organize. We call this <strong>"Nesting"</strong> 🐦, preparing the home for the baby.</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            Let’s now move on to someone who often gets forgotten in the story...
+        </div>
+
+        <div class="message-block">
+            <strong>The Father 👨</strong><br>
+            Believe it or not, pregnancy is very stressful for dads too! Usually, their anxiety comes from <strong>not being prepared</strong>. We can fix this by including them in classes and education! 📚
+        </div>
+
+        <div class="message-block">
+            <ul class="lecture-list">
+                <li><strong>1️⃣ First Trimester:</strong> At first—Excitement! 🎉 "I'm going to be a dad!" But then... he might feel left out. The mom is getting all the attention. He is confused by her mood swings ("Why is she crying over a TV commercial?"). He might even resent that she is too tired for fun or romance. 😔</li>
+                <li><strong>2️⃣ Second Trimester:</strong> The pregnancy still feels vague to him. But, when he sees the baby move or hears the heartbeat ❤️🔊, he gets involved! This is a time where he has to think about his own father and resolve old conflicts so he can figure out what kind of dad <em>he</em> wants to be.</li>
+                <li><strong>3️⃣ Third Trimester:</strong> Fear comes back. 😨 He might worry, "Will I hurt the baby if we hug too close?" (He won't!). He worries about the birth and wonders if he will be a good parent and provider.</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            Let’s now dive into what happens with the other kids in the house...
+        </div>
+
+        <div class="message-block">
+            <strong>The Siblings 👦👧</strong><br>
+            Bringing a new baby home is the start of <strong>Sibling Rivalry</strong>. 🤼 Think about it: The older kid thinks the baby is a threat! <em>"Are mom and dad going to love the baby more than me?"</em>
+            <br><br>
+            We can fix this with constructive action. Most importantly, parents need to be <strong>consistent</strong> when dealing with young children so they feel secure.
+        </div>
+
+        <div class="message-block topic-header">
+            22. RUBIN'S 4 PSYCHOLOGICAL TASKS 📋
+        </div>
+
+        <div class="message-block">
+            Now that we understand the people, let's talk about the specific mental "To-Do List" for the mom. A brilliant researcher named <strong>Rubin</strong> came up with this list of 4 tasks every mother goes through:
+        </div>
+
+        <div class="message-block">
+            <ul class="lecture-list">
+                <li><strong>1. Ensuring Safe Passage 🛡️:</strong> The mom wants to make sure she and the baby survive pregnancy and birth. She looks for a good doctor/midwife to feel safe. She reads books 📖 and talks to other moms to learn everything she can.</li>
+                <li><strong>2. Seeking Acceptance 🤝:</strong> She slowly changes her social group to fit her pregnancy. She works hard to make sure the siblings and the family accept the new baby.</li>
+                <li><strong>3. Binding-In (Seeking Commitment) 💞:</strong> This is the emotional attachment. She starts to accept <em>herself</em> as a mother to this specific infant. It feels real and deeply satisfying.</li>
+                <li><strong>4. Learning to Give of Oneself 🎁:</strong> This is the hardest one! She learns to delay what <em>she</em> wants (like sleep, food, or freedom) to meet the needs of the baby. It's the beginning of a mother's sacrifice.</li>
+            </ul>
+        </div>
+
+        <div class="message-block topic-header">
+            23. MINOR DISORDERS OF PREGNANCY 🤕
+        </div>
+
+        <div class="message-block">
+            Next, we’ll look at the physical annoyances. We call these <strong>"Minor Disorders,"</strong> which is just a fancy medical way of saying "annoying body changes." These happen because hormones are going wild and the body is physically stretching.
+        </div>
+
+        <div class="message-block">
+            <strong>🍔 The Digestive System</strong>
+            <ul class="lecture-list">
+                <li><strong>Nausea and Vomiting (Morning Sickness) 🤮:</strong> Happens to 50% of women between weeks 4 and 6. Caused by hormones. Even the smell of food makes her gag! <em>Fix: Eat dry toast or biscuits 🍪 immediately when waking up (wait 30 mins before breakfast). Eat a carb snack at bedtime. Salads 🥗 and light snacks are better than big heavy meals.</em></li>
+                <li><strong>Heartburn 🔥:</strong> Burning pain in the chest because progesterone relaxes the stomach valve, letting acid splash up. <em>Fix: Don't bend over! Avoid fried/fatty foods 🍟. Eat small meals. Take safe antacids.</em></li>
+                <li><strong>Excessive Salivation 🤤:</strong> Too much spit! Usually happens with heartburn around week 8.</li>
+                <li><strong>Pica 🧱:</strong> Craving non-food items like coal or clay. We don't exactly know why. If it's harmful, see a doctor!</li>
+                <li><strong>Constipation 🚽:</strong> Progesterone slows down the gut muscles (peristalsis). <em>Fix: Drink lots of water 💧! Eat green veggies and fruits 🥦. Drink a glass of warm water first thing in the morning to wake up the tummy.</em></li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            <strong>🦴 Musculoskeletal (Bones & Muscles)</strong>
+            <ul class="lecture-list">
+                <li><strong>Backache 😫:</strong> The baby adds weight, changing the center of gravity, hollowing out the lower back. <em>Fix: Good posture! Use pillows to support the body when lying down.</em></li>
+                <li><strong>Cramps ⚡:</strong> Sudden pain in the legs at night from low calcium or Vitamin B1. <em>Fix: Warm bath 🛁 before bed. Sleep with feet raised slightly. Gentle kneading helps during a cramp.</em></li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            <strong>🚽 Genito-urinary System</strong>
+            <ul class="lecture-list">
+                <li><strong>Frequent Micturition (Peeing a lot) 🏃‍♀️:</strong> The uterus sits right on the bladder. It gets better in the middle, but comes back at the end!</li>
+                <li><strong>Leucorrhea:</strong> Increased white vaginal discharge. It's totally normal! <em>Fix: Wash with plain water 🚿. Wear cotton underwear. If it itches, check for infection.</em></li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            <strong>❤️ Circulatory System (Blood)</strong>
+            <ul class="lecture-list">
+                <li><strong>Fainting 😵:</strong> Early on, blood vessels widen (vasodilation). Later on, lying flat on the back presses on the big vein (vena cava) stopping blood to the heart. <span class="warning">Warning: Never let a pregnant woman lie flat on her back! Turn her to her side to fix this quickly.</span></li>
+                <li><strong>Varicosities (Varicose Veins) 🦵:</strong> Veins stretch out in the legs or bottom (hemorrhoids). <em>Fix: Exercise calf muscles. Rest with legs up against a wall 🧱. Eat fiber.</em></li>
+                <li><strong>Edema (Swelling) 🦶:</strong> Swollen feet from fluid buildup. Always check blood pressure to ensure it's not hypertension. Keep feet up!</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            <strong>💆‍♀️ Skin & Nerves</strong>
+            <ul class="lecture-list">
+                <li><strong>Skin Itching:</strong> The belly itches due to liver responses to hormones. Mild soap helps!</li>
+                <li><strong>Carpal Tunnel Syndrome ✋:</strong> Pins and needles in the fingers in the morning. Wearing a splint at night helps.</li>
+                <li><strong>Insomnia (Can't Sleep) 🦉:</strong> Baby kicking, peeing constantly, can't get comfy! <em>Fix: Drink warm milk 🥛. Pillow under tummy. Talking about fears helps.</em></li>
+            </ul>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TRANSITION TO PART 4 (MATERNAL NUTRITION) -->
+        <!-- ========================================== -->
+
+        <div class="message-block super-header">
+            PART 4: MATERNAL NUTRITION 🥗
+        </div>
+
+        <div class="message-block">
+            Now that we understand the physical changes and the minor annoyances, let's talk about the fuel for all this work! We are going to look at everything you need to know about <strong>Maternal Nutrition</strong>. 
+        </div>
+
+        <div class="message-block topic-header">
+            24. BUILDING THE HOUSE: NUTRITIONAL REQUIREMENTS 🏗️
+        </div>
+
+        <div class="message-block">
+            First off, eating frequently and choosing nutritious foods isn't just about the baby; it helps the mother too! It actually helps prevent those nasty symptoms we just talked about, like nausea, vomiting, and cramps.
+        </div>
+
+        <div class="message-block">
+            Now, imagine building a house. You need the right materials, right? For a baby, one of the most critical materials is <strong>Folic Acid</strong>.
+            <br><br>
+            Supplementing the diet with foods rich in folic acid—like oranges 🍊 and dark green leafy vegetables 🥬—is absolutely crucial. Why? Because it helps prevent <em>neural tube birth defects</em>. This is a very serious condition affecting the baby's developing brain and spine.
+        </div>
+
+        <div class="message-block">
+            Next up is <strong>Iron</strong>. Consuming iron-rich foods like lean red meat 🥩 and beans 🫘 helps prevent anemia. This ensures there is enough oxygen travelling through the mother's extra blood to safely reach the baby.
+        </div>
+
+        <div class="message-block">
+            Ideally, a necessary step for a proper diet is taking daily <strong>prenatal vitamins</strong>. Think of these as a safety net. They ensure the body gets exactly what it needs to create a healthy baby.
+        </div>
+
+        <div class="message-block">
+            <strong>💊 What's inside a Prenatal Vitamin?</strong>
+            <ul class="lecture-list">
+                <li>Folic Acid</li>
+                <li>Iodine</li>
+                <li>Iron</li>
+                <li>Vitamin A & D</li>
+                <li>Zinc & Calcium</li>
+            </ul>
+        </div>
+
+        <div class="message-block topic-header">
+            25. METABOLISM & HORMONES ⚙️
+        </div>
+
+        <div class="message-block">
+            Okay, let’s now move on to how the body actually handles all this food.
+        </div>
+
+        <div class="message-block">
+            During pregnancy, the mother's body works like a factory under new management. The metabolism is heavily adjusted by a number of <strong>hormones</strong> acting as mediators.
+            <br><br>
+            These hormones purposefully redirect nutrients to highly specialized tissues that are specific to reproduction—specifically the <strong>placenta</strong> and the <strong>mammary glands</strong> (for breastfeeding later).
+        </div>
+
+        <div class="message-block">
+            Here is the tricky part: The increased need for nutrients cannot always be met just by the mother eating more, no matter how much she eats. The requirement for energy (calories) increases only modestly, but the need for <em>micronutrients</em> (vitamins and minerals) shoots up massively! 📈
+        </div>
+
+        <div class="message-block">
+            Because these nutrients are unevenly distributed in food, the body has to use "altered nutrient utilization" and mobilize its own reserves to balance these needs. But... this isn't always successful.
+        </div>
+
+        <div class="message-block">
+            ⚠️ <span class="warning">Warning sign:</span> In communities where food is scarce (we call this "marginal nutrition"), if a mother has babies back-to-back ("repeated reproduction"), she can suffer from severe nutrient deficiencies because her "bank account" is completely drained.
+        </div>
+
+        <div class="message-block">
+            Let's look at minerals specifically.
+            <br><br>
+            The baby desperately needs bone-forming minerals—<strong>Calcium, Phosphorus, Magnesium, and Zinc</strong>. These cross the placenta to the baby, and later, they go into breast milk. This places a huge demand on the mother's own mineral stores.
+        </div>
+
+        <div class="message-block">
+            To cope with this, the mother's body cleverly uses several biological mechanisms:
+            <ul class="lecture-list">
+                <li>She eats more (Increase in food consumption).</li>
+                <li>Her gut absorbs nutrients better (Efficient gastrointestinal absorption).</li>
+                <li>She loses fewer minerals in waste (Decreased mineral excretion).</li>
+                <li>She draws from her own tissues (Mobilization of tissue stores).</li>
+            </ul>
+        </div>
+
+        <div class="message-block topic-header">
+            26. THE MOTHER'S HISTORY & DEVELOPING WORLD CHALLENGES 🌍
+        </div>
+
+        <div class="message-block">
+            Now, does the mother's history before she even got pregnant matter? Absolutely.
+        </div>
+
+        <div class="message-block">
+            The state of the mother’s physiology—especially her reproductive health—at the moment she gets pregnant has a massive influence on the baby's growth. Studies have shown a clear relationship between:
+            <br>1. Adult size
+            <br>2. Reproductive efficiency
+            <br>3. Socioeconomic status.
+        </div>
+
+        <div class="message-block">
+            Put simply: <strong>The baby of a short woman is generally lighter, has less vitality, and has a lower survival rate than that of a tall woman.</strong>
+            <br><br>
+            This is a hard truth: Stunting (being short due to poor nutrition in childhood) in the mother <em>cannot</em> be fixed by simply eating a good diet during pregnancy. It’s too late to fix her height.
+        </div>
+
+        <div class="message-block">
+            It is axiomatic (a self-evident truth) that preparation for pregnancy should actually begin with good nutrition and healthcare in <strong>childhood</strong>! 👧 This ensures women enter motherhood having achieved optimal growth.
+        </div>
+
+        <div class="message-block">
+            Research confirms that the height of the mother is closely related to birth weight. Sadly, there are more short mothers in lower socioeconomic groups because inadequate nutrition and illness prevented them from growing fully. This puts them at a major disadvantage for childbearing.
+        </div>
+
+        <div class="message-block">
+            📊 <strong>The Numbers:</strong> Studies by the National Institutes of Health show that mothers who:
+            <ul class="lecture-list">
+                <li>Weigh more than <strong>150 lb (68 kg)</strong> at conception...</li>
+                <li>Or gain more than <strong>30 lb (13.6 kg)</strong> during pregnancy...</li>
+            </ul>
+            ...tend to have larger, healthier babies with lower mortality rates compared to those who weigh less.
+        </div>
+
+        <div class="message-block">
+            Let’s now dive into two special factors affecting the developing world specifically:
+        </div>
+
+        <div class="message-block">
+            <strong>Factor 1: Early Marriage.</strong><br>
+            In traditional societies, girls often marry around the age of menarche (their first period) and start having babies immediately. It is generally agreed that the major risk of <strong>low birth weight</strong> occurs within 2 years of menarche.
+            <br><br>
+            For example, the risk of delivering a child weighing less than 2500g is <strong>doubled</strong>! 🚩
+        </div>
+
+        <div class="message-block">
+            Why? Because the teenager is still growing! There is a fierce competition for nutrients between the fetus and the growing mother. This competition, along with hormonal changes, may actually cause the mother to be shorter permanently.
+        </div>
+
+        <div class="message-block">
+            <strong>Factor 2: Social Status.</strong><br>
+            In many traditional societies, women unfortunately have an inferior status. This is reflected in higher death rates for young girls compared to boys and shorter life expectancy. Consequently, the nutrition of a pregnant woman is often just as poor (deplorable) as when she wasn't pregnant.
+        </div>
+
+        <div class="message-block topic-header">
+            27. THE CRITICAL ELEMENTS: IRON & FOLIC ACID 🩸
+        </div>
+
+        <div class="message-block">
+            Pregnancy puts a huge strain on the blood-forming system. The biggest needs are Iron and Folic Acid. Let's break down the <strong>Iron Math</strong> 🧮:
+            <ul class="lecture-list">
+                <li>Elemental iron in the fetus at birth: <strong>~300 mg</strong>.</li>
+                <li>Iron needed for mother's increased red blood cells: <strong>~500 mg</strong>.</li>
+                <li>Total requirement: Slightly less than <strong>1 gram (1000 mg)</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            This need is concentrated mostly in the last half of pregnancy. Now, a good diet provides about 10–15 mg of iron daily, but only 10–20% of that is actually absorbed by the body. This means diet alone provides <em>just</em> a little less than what is needed. We need other sources!
+        </div>
+
+        <div class="message-block">
+            Usually, the body uses iron safely stored in bone marrow. Healthy American women have about 300 mg stored. However, many women in developing countries enter pregnancy with <strong>zero</strong> iron stores due to previous pregnancies or menstrual loss. 📉
+            <br><br>
+            Result? Anemia is a very common complication, even in developed countries.
+        </div>
+
+        <div class="message-block">
+            <strong>Now, about Folic Acid...</strong><br>
+            Animal studies suggested vitamins could prevent Neural Tube Defects (NTDs). In 1991, the British Medical Research Council proved it: Women who took a massive <strong>4000 µg</strong> of folic acid daily had a significantly lower risk of recurrent NTD.
+        </div>
+
+        <div class="message-block">
+            More recently, a study in Northern China (where NTD is very common) showed that a much smaller dose of <strong>400 µg</strong> was also highly effective. However, supplementation only reduces occurrence by 70%. This implies that folic acid is just <em>one</em> factor influencing the closure of the neural tube, but it is a very important one.
+        </div>
+
+        <div class="message-block">
+            Because of this, countries like the US now fortify grain products (like flour and pasta) with 140 µg of folic acid per 100g. 🍞
+            <br><br>
+            <strong>Recommendation:</strong> Upon diagnosis of pregnancy, women should immediately be prescribed <strong>400 µg</strong> of folic acid daily, especially in the early months.
+        </div>
+
+        <div class="message-block topic-header">
+            28. THE BATTLE FOR NUTRIENTS & QUICK REFERENCE ⚖️
+        </div>
+
+        <div class="message-block">
+            Next, we’ll look at what happens when there isn't enough food. This is called "Nutrient Partitioning."
+        </div>
+
+        <div class="message-block">
+            When the supply is low, a state of <strong>biological competition</strong> begins between the mother and the baby.
+            <br>🥊 <strong>Who wins?</strong>
+            <ul class="lecture-list">
+                <li>If the deficiency is <strong>severe</strong>, the mother's body takes preference (to save her life).</li>
+                <li>If the deficiency is <strong>marginal</strong>, the fetus might actually get favored.</li>
+            </ul>
+            This has mostly been studied with energy and protein, but it likely applies to micronutrients too.
+        </div>
+
+        <div class="message-block">
+            Speaking of <strong>Protein</strong>... its requirement is linked to energy. The World Health Organization (WHO) recommends for a 55kg woman:
+            <ul class="lecture-list">
+                <li><strong>Protein:</strong> 1.01 g per kg of body weight.</li>
+                <li><strong>Energy:</strong> 46 kcal per kg of body weight.</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            <strong>📝 Quick Reference: Recommended Nutrients</strong><br>
+            Here is a simplified breakdown of what is needed <em>above</em> the normal daily amount (RDA):
+            <ul class="lecture-list">
+                <li><strong>⚡ Energy:</strong> Increase by 200 kcal/day (Only in the last trimester).</li>
+                <li><strong>🥩 Protein:</strong> Extra 6g per day.</li>
+                <li><strong>🩸 Iron:</strong> Extra 3mg per day needed.</li>
+                <li><strong>🦴 Calcium:</strong> No increase needed (RDA is sufficient).</li>
+                <li><strong>🍊 Vitamin C:</strong> Extra 120mg per day (to replenish drained stores).</li>
+                <li><strong>☀️ Vitamin D:</strong> Extra 10 µg per day.</li>
+                <li><strong>💊 Folate:</strong> Extra 200 µg per day to maintain plasma levels.</li>
+                <li><strong>🧂 Iodine:</strong> Extra 100 µg per day.</li>
+            </ul>
+        </div>
+
+        <div class="message-block topic-header">
+            29. EFFECTS OF DEFICIENCY & SUPPLEMENTS 📉💊
+        </div>
+
+        <div class="message-block">
+            At this point, it’s important to consider what happens when things go wrong.
+        </div>
+
+        <div class="message-block">
+            Laboratory animal studies show that restricting food affects both the mother's adjustments and the baby's growth. Interestingly, you can't easily separate "calorie restriction" from "protein restriction" because the body will literally burn protein for energy if it lacks calories.
+        </div>
+
+        <div class="message-block">
+            Generally, food deficiency leads to:
+            <br>1. Smaller litter size (in animals).
+            <br>2. Lower weight of offspring.
+            <br>3. Lower survival rate.
+            <br><br>
+            This damage is even worse if the hunger continues into the breastfeeding (lactation) period.
+        </div>
+
+        <div class="message-block">
+            <strong>Cellular Growth Phases:</strong> 🧬<br>
+            Growth happens in two phases:
+            <br>1. Increase in <strong>Cell Number</strong> (measured by DNA).
+            <br>2. Increase in <strong>Cell Size</strong> (measured by Protein).
+            <br><br>
+            If food is restricted during phase 1 (cell division), the organ ends up permanently smaller. This restriction is likely <strong>irreversible</strong>.
+        </div>
+
+        <div class="message-block">
+            <strong>Effects of Supplementing Diet 💊</strong><br>
+            Finally, let's look at solutions. In well-nourished communities, mothers don't really need extra supplements beyond Iron and Folic Acid in the last trimester, assuming they eat a good mixed diet.
+        </div>
+
+        <div class="message-block">
+            However, in communities where diets are poor and mothers may be stunted from their own childhoods, supplementation is <strong>vital</strong> to avoid fetal malnutrition.
+        </div>
+
+        <div class="message-block">
+            Many countries now have excellent national programs including:
+            <ul class="lecture-list">
+                <li>✅ Free subsidized foods (especially milk).</li>
+                <li>✅ Fair price retail shops.</li>
+                <li>✅ Fortification of ordinary foods.</li>
+                <li>✅ Cash benefits to improve purchasing power.</li>
+            </ul>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TRANSITION TO PART 5 (PROCESS OF LABOUR) -->
+        <!-- ========================================== -->
+
+        <div class="message-block super-header">
+            PART 5: THE PROCESS OF LABOUR 🏥
+        </div>
+
+        <div class="message-block">
+            Now that the baby is fully grown and the mother has been properly nourished, it is time for the big event! Let's dive deep into the <strong>Process of Labour</strong>.
+        </div>
+
+        <div class="message-block">
+            Imagine childbirth as a huge, universal event—fundamental to human existence—but at the exact same time, it is a completely unique story for every single woman. 🌍🤰
+        </div>
+
+        <div class="message-block">
+            As nurses, our role is crucial. We are the guardians of safety for both the mother and the baby. From the moment a woman walks into the healthcare agency, we start evaluating her. 
+        </div>
+
+        <div class="message-block topic-header">
+            30. ANTICIPATORY GUIDANCE & ASSESSMENT 🧐
+        </div>
+
+        <div class="message-block">
+            💡 <strong>Key Tip:</strong> It is critical to provide "anticipatory guidance." That's a fancy medical way of saying: Explain <em>everything</em> before you do it. Tell her what the procedure is (like checking the baby's heart rate), why you're giving medicine, and how it might feel. This lowers her anxiety immensely!
+        </div>
+
+        <div class="message-block">
+            So, how do we check on the mother? We use various techniques to see how she is progressing. First, we look at <strong>Vital Signs</strong>. This is temperature, blood pressure, pulse, respiration, and pain levels. We also need to peek at her prenatal record to see if there are any risks involved.
+        </div>
+
+        <div class="message-block">
+            Here is the strict schedule you need to memorize for checking vital signs (blood pressure, pulse, respiration):
+            <ul class="lecture-list">
+                <li>🕑 <strong>Latent Phase:</strong> Every 4 hours.</li>
+                <li>🕐 <strong>Active Phase:</strong> Every hour.</li>
+                <li>⏱️ <strong>Transition Phase:</strong> Every 15 to 30 minutes.</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            And for temperature? 🌡️ We check it every 4 hours. <strong>However</strong>, once the membranes rupture (the water breaks), we must check it every 1 to 2 hours to watch for infection.
+        </div>
+
+        <div class="message-block topic-header">
+            31. VAGINAL EXAMINATION & MEMBRANES ✌️
+        </div>
+
+        <div class="message-block">
+            Let's move on to the Vaginal Examination. Now, this is a skill that takes time and practice to master. In the US, most nurses in community hospitals do this because doctors aren't always in the room.
+        </div>
+
+        <div class="message-block">
+            Why do we do it? 🤔 We are looking for five main things:
+            <ul class="lecture-list">
+                <li>1. <strong>Dilation:</strong> How wide open is the cervix?</li>
+                <li>2. <strong>Effacement:</strong> How thin is the cervix?</li>
+                <li>3. <strong>Membrane Status:</strong> Did the water break?</li>
+                <li>4. <strong>Foetal Position:</strong> How is the baby sitting?</li>
+                <li>5. <strong>Station:</strong> How far down into the pelvis has the baby dropped?</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            Before we start, we always explain the procedure to the woman to make her comfortable. She lies on her back. We gently insert the index and middle fingers. ✌️
+        </div>
+
+        <div class="message-block">
+            🚿 <strong>Lubrication Rule:</strong> If we are checking membranes for the first time, we just use water. If the membranes have <em>already</em> ruptured, we use an antiseptic solution to prevent infection.
+        </div>
+
+        <div class="message-block">
+            Speaking of membranes... How do we know if the "water broke"? Sometimes it's a huge gush 🌊, sometimes just a tiny trickle. To be sure, we use a test called the <strong>Nitrazine Test</strong>.
+        </div>
+
+        <div class="message-block">
+            Here is the cool science behind it: Normal vaginal fluid is acidic, but amniotic fluid (the baby's water) is <strong>alkaline</strong>.
+        </div>
+
+        <div class="message-block">
+            🧪 <strong>The Results:</strong>
+            <ul class="lecture-list">
+                <li>🟡 <strong>Yellow/Olive Green (pH 5-6):</strong> Membranes likely intact (it's just regular vaginal fluid).</li>
+                <li>🔵 <strong>Blue-Green/Deep Blue (pH 6.5-7.5):</strong> Membranes likely ruptured (it's amniotic fluid!).</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            ⚠️ <span class="warning">Warning:</span> Blood is also alkaline! So if there is a lot of "bloody show," you might get a false positive. If we aren't sure, we do a "Fern Test" under a microscope. Amniotic fluid dries in a beautiful pattern that looks exactly like a fern leaf. 🌿
+        </div>
+
+        <div class="message-block topic-header">
+            32. UTERINE POWER & SIGNS OF LABOUR 💪
+        </div>
+
+        <div class="message-block">
+            Now let's talk about Power. The primary power of labour is <strong>Uterine Contractions</strong>. These are involuntary muscles working incredibly hard!
+        </div>
+
+        <div class="message-block">
+            Think of a contraction like a wave 🌊. It starts at the top of the uterus (the fundus) and moves down. It has three phases:
+            <ul class="lecture-list">
+                <li>1. <strong>Increment:</strong> Building up.</li>
+                <li>2. <strong>Acme:</strong> The peak intensity (the strongest part).</li>
+                <li>3. <strong>Decrement:</strong> Letting down.</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            We measure the intensity (how strong it is) in mmHg by feeling the belly:
+            <ul class="lecture-list">
+                <li>💪 <strong>Mild:</strong> feels squishy like the tip of your nose.</li>
+                <li>💪 <strong>Moderate:</strong> feels slightly firm like your chin.</li>
+                <li>💪 <strong>Strong:</strong> feels rock hard like your forehead!</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            We can also monitor contractions electronically at home for high-risk moms. This involves wearing a belt sensor for an hour twice a day. However, interesting fact: Research shows this isn't actually very good at predicting preterm birth, even though we still do it sometimes. 🤷
+        </div>
+
+        <div class="message-block">
+            Let's look at the "Signs of Labour." How do we know labour is coming? There are "Premonitory Signs" (warning signs) that happen usually 2-3 weeks before term.
+        </div>
+
+        <div class="message-block">
+            ⬇️ <strong>Lightening:</strong> This is when the uterus sinks downward. The baby's head drops into the pelvis. <br>
+            <em>Good news:</em> Breathing gets easier.<br>
+            <em>Bad news:</em> Walking gets harder and leg cramps might start due to pressure on the nerves.
+        </div>
+
+        <div class="message-block">
+            🚽 <strong>Frequency of Micturition:</strong> Because the baby's head is pressing on the bladder again, the mom has to pee constantly!
+        </div>
+
+        <div class="message-block">
+            👻 <strong>False Pains (Spurious Labour):</strong> These are erratic, irregular contractions. They hurt, but they don't actually open the cervix. Usually, simply walking makes these pains go away!
+        </div>
+
+        <div class="message-block">
+            So, what are the TRUE signs? True labour means business! 💼 Here is how you tell the difference:
+            <ul class="lecture-list">
+                <li>✅ <strong>True Contractions:</strong> They get stronger, longer, and closer together. Walking makes them <em>worse</em>, not better.</li>
+                <li>✅ <strong>Dilation:</strong> The cervix actually opens. This is the absolute most definite sign.</li>
+                <li>✅ <strong>The Show:</strong> A blood-stained mucus discharge (the mucus plug comes out).</li>
+            </ul>
+        </div>
+
+        <div class="message-block topic-header">
+            33. THE MECHANICS OF LABOUR (THE DANCE) 💃
+        </div>
+
+        <div class="message-block">
+            Now for the Mechanics! This is the amazing physics of birth—the <strong>Mechanism of Labour</strong>. It's a series of passive movements the baby makes to fit perfectly through the birth canal. 🧩
+        </div>
+
+        <div class="message-block">
+            Let's define the key moves:
+            <ul class="lecture-list">
+                <li>🔹 <strong>Descent:</strong> The baby moving downward throughout the whole process.</li>
+                <li>🔹 <strong>Flexion:</strong> Baby tucks chin to chest (makes the head smaller to fit).</li>
+                <li>🔹 <strong>Internal Rotation:</strong> The head twists sideways to fit under the pubic bone.</li>
+                <li>🔹 <strong>Extension:</strong> The head is born! It lifts up and out.</li>
+                <li>🔹 <strong>Restitution:</strong> The head untwists to align back with the shoulders.</li>
+                <li>🔹 <strong>External Rotation:</strong> The head turns further as the shoulders rotate inside.</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            Let's visualize a specific position: <strong>Left Occipito Anterior (LOA)</strong>. This is a very common position. Let's walk through it step-by-step exactly like a dance. 💃
+        </div>
+
+        <div class="message-block">
+            <ul class="lecture-list">
+                <li><strong>1. Engagement:</strong> The baby's head enters the pelvis. The diameter of the head here is about 10cm (Sub-Occipito Frontal).</li>
+                <li><strong>2. Flexion:</strong> The uterus pushes down, and the baby tucks its chin. This shrinks the diameter to 9.5cm (Sub-Occipito Bregmatic). Much easier to fit!</li>
+                <li><strong>3. Internal Rotation:</strong> The back of the baby's head (occiput) hits the pelvic floor and rotates 1/8th of a circle forward. Now the head is looking straight down.</li>
+                <li><strong>4. Crowning & Extension:</strong> The head slips under the pubic bone. The face sweeps over the perineum and... the head is born! 🎉</li>
+                <li><strong>5. Restitution:</strong> The neck was twisted, so the head turns back to the left (towards the mother's thigh) to untwist.</li>
+                <li><strong>6. Shoulder Rotation:</strong> Inside, the shoulders twist to fit. This causes the head outside to turn another 1/8th of a circle (External Rotation).</li>
+                <li><strong>7. Lateral Flexion:</strong> The anterior shoulder slips under the pubic bone, the posterior shoulder passes over the perineum, and the whole body slips out sideways. Baby is here! 👶</li>
+            </ul>
+        </div>
+
+        <div class="message-block">
+            And that, my friends, is the incredible journey of labour. It is complex, highly precise, and absolutely amazing! 🌟
+        </div>
+
+        <!-- VIP Section (Continuous Flow) -->
+        <div class="vip-container message-block">
+            <h3 style="color: #ff8a80; margin-bottom: 15px;">A Special Gift For You 🎁</h3>
+            <p>
+                I hope you truly enjoyed this massive, comprehensive lecture! Join our VIP if you're yet to, for more study materials and other incredible bonuses (worth #115,000). 
+            </p>
+            <p style="margin-top: 10px;">For more details click below 👇</p>
+            
+            <a href="https://tinyurl.com/2dbtvx2b" target="_blank" class="vip-btn">
+                Click Here to Join
+            </a>
+        </div>
+
+        <!-- LECTURE CONTENT END -->
+
+    </div>
+
+    <script>
+        // --- SCROLL ANIMATION LOGIC ---
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            const observerOptions = {
+                root: null, // viewport
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of the item is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            const blocks = document.querySelectorAll('.message-block');
+            blocks.forEach(block => {
+                observer.observe(block);
+            });
+        });
+
+        // --- PROGRESS BAR LOGIC ---
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+                                                                                   </html>
